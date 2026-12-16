@@ -19,7 +19,7 @@ function SetOSVendorAndVersion () {
         # Recent Linux distro's with systemd has the /etc/os-release file
         # Try to find all the required information from that file
         if [[ -f /etc/os-release ]] ; then
-            grep -q -i 'fedora' /etc/os-release && OS_VENDOR=Fedora
+            grep -q -i -E '(fedora|azurelinux)' /etc/os-release && OS_VENDOR=Fedora
             grep -q -i -E '(centos|rhel|scientific|oracle)' /etc/os-release && OS_VENDOR=RedHatEnterpriseServer
             grep -q -i 'suse' /etc/os-release && OS_VENDOR=SUSE_LINUX
             grep -q -i 'debian' /etc/os-release && OS_VENDOR=Debian
