@@ -416,7 +416,12 @@ for path in /usr/bin /bin /usr/sbin /sbin ; do
     esac
 done
 # For Cove only: bundled tools (e.g. parted) are in <install dir>/bin, ReaR is in <install dir>/rear
-test "$REAR_DIR_PREFIX" && test -d "$REAR_DIR_PREFIX/../bin" && PATH=$( readlink -f "$REAR_DIR_PREFIX/../bin" ):$PATH
+# Use it only if it is owned by root and not writable by group and others (not a random /tmp/bin)
+if test "$REAR_DIR_PREFIX" ; then
+    cove_bin_dir=$( readlink -f "$REAR_DIR_PREFIX/../bin" )
+    cove_bin_stat=$( stat -c '%u %a' "$cove_bin_dir" 2>/dev/null )
+    test "${cove_bin_stat%% *}" = 0 && test $(( 0${cove_bin_stat##* } & 022 )) -eq 0 && PATH=$cove_bin_dir:$PATH
+fi
 # No readonly PATH so that it can be later extended if needed
 # (e.g. to have third-party backup/restore tools available via PATH):
 PATH=$PATH:/lib/udev:/usr/lib/udev
