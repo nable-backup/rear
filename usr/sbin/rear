@@ -415,9 +415,9 @@ for path in /usr/bin /bin /usr/sbin /sbin ; do
             ;;
     esac
 done
-# For Cove only: bundled tools (e.g. parted) are in <install dir>/bin, ReaR is in <install dir>/rear
+# For Cove only: checkintegrity needs the bundled tools (e.g. parted) from <install dir>/bin, ReaR is in <install dir>/rear
 # Use it only if it is owned by root and not writable by group and others (not a random /tmp/bin)
-if test "$REAR_DIR_PREFIX" ; then
+if test "$WORKFLOW" = "checkintegrity" && test "$REAR_DIR_PREFIX" ; then
     cove_bin_dir=$( readlink -f "$REAR_DIR_PREFIX/../bin" )
     cove_bin_stat=$( stat -c '%u %a' "$cove_bin_dir" 2>/dev/null )
     test "${cove_bin_stat%% *}" = 0 && test $(( 0${cove_bin_stat##* } & 022 )) -eq 0 && PATH=$cove_bin_dir:$PATH
