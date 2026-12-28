@@ -264,7 +264,7 @@ dist/$(name)-$(distversion).tar.gz: $(DIST_FILES)
 		-e 's#^readonly VERSION=.*#readonly VERSION=$(distversion)#' \
 		-e 's#^readonly RELEASE_DATE=.*#readonly RELEASE_DATE="$(release_date)"#' \
 		$(BUILD_DIR)/$(name)-$(distversion)/$(rearbin)
-	tar -czf dist/$(name)-$(distversion).tar.gz -C $(BUILD_DIR) $(name)-$(distversion)
+	tar --owner=0 --group=0 --numeric-owner --mode=go-w -czf dist/$(name)-$(distversion).tar.gz -C $(BUILD_DIR) $(name)-$(distversion)
 
 # make install from dist tarball, to get a clean install without any build artifacts
 dist-install: dist/$(name)-$(distversion).tar.gz
